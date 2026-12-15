@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bé học xem đồng hồ</title>
+<meta name="claude:search" content="Trò chơi xem đồng hồ cho học sinh tiểu học. Người chơi dùng ngón tay hoặc chuột xoay kim giờ và kim phút trên đồng hồ để chỉ đúng giờ, hoặc chọn đồng hồ điện tử phù hợp. Có chú cú linh vật, điểm sao, chuỗi đúng liên tiếp và pháo giấy khi trả lời đúng. Giao diện bầu trời nhiều màu sắc.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{--sky1:#8fd8ff;--sky2:#fff2c2;--card:#fff;--ink:#2b2a4c;--sub:#5c5b86;--main:#ff7a3d;--blue:#2b6cff;--ok:#2fa84f;--bad:#e0443e;--soft:#e8f4ff;--line:#2b2a4c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky1:#1b1850;--sky2:#4a3a86;--card:#2a2860;--ink:#fff3dc;--sub:#c3c1ee;--soft:#38367a;--line:#fff3dc;--ok:#59d17a;--bad:#ff7b75}}
+:root[data-theme="dark"]{--sky1:#1b1850;--sky2:#4a3a86;--card:#2a2860;--ink:#fff3dc;--sub:#c3c1ee;--soft:#38367a;--line:#fff3dc;--ok:#59d17a;--bad:#ff7b75}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"Baloo 2","Nunito","Segoe UI",system-ui,sans-serif;font-size:18px;line-height:1.35;background:linear-gradient(var(--sky1),var(--sky2)) fixed;overflow-x:hidden}
+.deco{position:fixed;font-size:54px;opacity:.9;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:12px 14px 28px}
+.top{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.pill{background:var(--card);border:3px solid var(--line);border-radius:999px;padding:2px 14px;font-weight:800}
+.title{font-weight:800;font-size:22px}
+.bar{height:14px;border-radius:9px;background:var(--card);border:3px solid var(--line);overflow:hidden;margin:10px 0 14px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffb347,#ff7a3d);transition:width .4s}
+.card{background:var(--card);border:4px solid var(--line);border-radius:28px;padding:16px;box-shadow:0 8px 0 var(--line)}
+.owl{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.owl b{font-size:56px;line-height:1;display:inline-block}
+.owl.jump b{animation:jump .6s}
+.bub{flex:1;background:var(--soft);border:3px solid var(--line);border-radius:18px;padding:8px 12px;font-weight:700;font-size:19px}
+.hint{text-align:center;color:var(--sub);font-weight:700;margin:2px 0}
+.read{text-align:center;font-weight:800;font-size:26px;margin:2px 0;color:var(--blue)}
+svg.ck{display:block;margin:4px auto;width:min(300px,78vw);height:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+svg.ck g.hand{transform-origin:100px 100px}
+svg.ck.reveal g.hand{transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+svg.ck.win{animation:pop .7s}
+svg.ck.lose{animation:shake .4s}
+svg.ck.win .face{stroke:#2fa84f}
+svg.ck.lose .face{stroke:#e0443e}
+.pulse{animation:pulse 1.2s infinite}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+button{font:inherit;color:var(--ink);cursor:pointer}
+.opt{background:var(--soft);border:3px solid var(--line);border-radius:18px;padding:10px;font-weight:800;box-shadow:0 4px 0 var(--line)}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.opt.ok{background:var(--ok);color:#fff}.opt.bad{background:var(--bad);color:#fff}
+.lcd{font-family:"Courier New",monospace;font-size:36px;letter-spacing:2px;background:#16163a;color:#7dffb0;border-radius:12px;padding:4px 12px;display:inline-block}
+.opt small{display:block;color:var(--sub);font-size:16px}
+.go{display:block;width:100%;margin-top:12px;background:var(--main);color:#fff;border:3px solid var(--line);border-radius:18px;padding:10px;font-weight:800;font-size:22px;box-shadow:0 5px 0 var(--line)}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.go.green{background:var(--ok)}
+button:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+.fb{min-height:28px;text-align:center;font-weight:800;font-size:20px;margin-top:8px}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.end{text-align:center}.end .big{font-size:84px;animation:jump 1s infinite}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-22px) rotate(-8deg)}70%{transform:translateY(0) rotate(6deg)}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.12) rotate(-3deg)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+@keyframes pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="deco" style="top:70px;right:8px" aria-hidden="true">☀️</div>
+<div class="deco" style="top:300px;left:-6px;font-size:46px" aria-hidden="true">☁️</div>
+<div class="deco" style="bottom:20px;right:4px;font-size:44px" aria-hidden="true">🌈</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
+<div class="top"><span class="title">⏰ Bé học xem đồng hồ</span><span class="pill" id="sc">⭐ 0</span></div>
+<div class="top" style="margin-top:8px"><span class="pill" id="pg"></span><span class="pill" id="stk">🔥 0</span></div>
+<div class="bar"><i id="bf" style="width:0"></i></div>
+<div class="card" id="st"></div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
